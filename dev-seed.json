@@ -1,0 +1,14 @@
+{
+  "completors": ["Alex", "Sam"],
+  "chores": [
+    { "name": "Vacuum living room", "cadenceInDays": 7, "displayUnit": "WEEK", "emoji": "🧹", "daysSinceDone": 3 },
+    { "name": "Clean bathroom", "cadenceInDays": 14, "displayUnit": "WEEK", "emoji": "🚿", "daysSinceDone": 20 },
+    { "name": "Take out trash", "cadenceInDays": 2, "displayUnit": "DAY", "emoji": "🗑️", "daysSinceDone": null },
+    { "name": "Water plants", "cadenceInDays": 3, "displayUnit": "DAY", "emoji": "🪴", "daysSinceDone": null },
+    { "name": "Change bedsheets", "cadenceInDays": 14, "displayUnit": "WEEK", "emoji": "", "daysSinceDone": null },
+    { "name": "Descale kettle", "cadenceInDays": 60, "displayUnit": "MONTH", "emoji": "", "daysSinceDone": 40 }
+  ],
+  "completions": [
+    { "chore": "Take out trash", "by": ["Alex"] }
+  ]
+}

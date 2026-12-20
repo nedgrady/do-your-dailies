@@ -11,6 +11,21 @@ docker compose up -d postgres
 - If Docker Desktop is not running, start it and rerun `./validate.ps1`.
 - If Docker cannot mount your drive, enable file sharing for the drive in Docker Desktop settings.
 
+## Running several branches at once
+
+`Worktree-Dev.ps1` runs a branch in its own git worktree, with its own in-memory Postgres, API and client. Up to four branches can run beside the main checkout.
+
+```powershell
+.\Worktree-Dev.ps1 Up -Branch feature-x -Seed   # worktree + DB + API + client, with sample data
+.\Worktree-Dev.ps1 List                          # slots in use and whether they answer
+.\Worktree-Dev.ps1 Down -Branch feature-x        # stop, drop the database, remove the worktree
+```
+
+- Slot N uses client `http://localhost:300N`, API `http://localhost:808N` and Postgres `localhost:543N`. The main checkout keeps 3000, 8080 and 5432.
+- Worktrees, logs and `registry.json` live in `C:\code\do-your-dailies-worktrees`.
+- The database is in memory, so it is wiped on `Down`. Run `Up` with `-Seed` to load `dev-seed.json`.
+- `Down` will not remove a worktree with uncommitted changes. Commit or discard them, then run `Down` again.
+
 ## Server
 
 ### Environment variables

@@ -37,3 +37,4 @@ tmp
 server/report.json
 
 __debug*
+.playwright-mcp/
