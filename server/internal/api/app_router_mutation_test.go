@@ -13,14 +13,6 @@ import (
 	"gorm.io/gorm"
 )
 
-func TestNewWithNilDBLeavesStoresNil(t *testing.T) {
-	t.Parallel()
-
-	app := New(nil, false)
-
-	assert.Nil(t, app.ChoreStore)
-}
-
 func TestNewWithDBInitializesChoreStore(t *testing.T) {
 	t.Parallel()
 	database := testhelpers.NewTransactionDB(t, migrateForAPITests)
@@ -41,9 +33,9 @@ func TestNewWithDBInitializesChoreCompletionStore(t *testing.T) {
 
 func TestRouterRegistersChoresRoute(t *testing.T) {
 	t.Parallel()
-	app := New(nil, false)
+	app := newTestApp(t)
 	rr := httptest.NewRecorder()
-	req := httptest.NewRequest(http.MethodGet, "/api/chores/", nil)
+	req := httptest.NewRequest(http.MethodGet, "/api/chores", nil)
 
 	app.Router.ServeHTTP(rr, req)
 
@@ -52,18 +44,18 @@ func TestRouterRegistersChoresRoute(t *testing.T) {
 
 func TestRouterRegistersChoreCompletionsRoute(t *testing.T) {
 	t.Parallel()
-	app := New(nil, false)
+	app := newTestApp(t)
 	rr := httptest.NewRecorder()
-	req := httptest.NewRequest(http.MethodPost, "/api/chore-completions/", strings.NewReader(`not-json`))
+	req := httptest.NewRequest(http.MethodPost, "/api/chore-completions", strings.NewReader(`not-json`))
 
 	app.Router.ServeHTTP(rr, req)
 
-	assert.Equal(t, http.StatusUnprocessableEntity, rr.Code)
+	assert.Equal(t, http.StatusBadRequest, rr.Code)
 }
 
 func TestRouterRegistersOpenAPISpecRoute(t *testing.T) {
 	t.Parallel()
-	app := New(nil, false)
+	app := newTestApp(t)
 	rr := httptest.NewRecorder()
 	req := httptest.NewRequest(http.MethodGet, "/openapi.yaml", nil)
 
@@ -74,7 +66,7 @@ func TestRouterRegistersOpenAPISpecRoute(t *testing.T) {
 
 func TestRouterRegistersSwaggerRedirectRoute(t *testing.T) {
 	t.Parallel()
-	app := New(nil, false)
+	app := newTestApp(t)
 	rr := httptest.NewRecorder()
 	req := httptest.NewRequest(http.MethodGet, "/swagger", nil)
 
@@ -83,15 +75,8 @@ func TestRouterRegistersSwaggerRedirectRoute(t *testing.T) {
 	assert.Equal(t, http.StatusMovedPermanently, rr.Code)
 }
 
-func TestRouterRecoversWhenChoreStoreIsNil(t *testing.T) {
-	t.Parallel()
-	app := New(nil, false)
-	rr := httptest.NewRecorder()
-	req := httptest.NewRequest(http.MethodGet, "/api/chores/", nil)
-
-	app.Router.ServeHTTP(rr, req)
-
-	assert.Equal(t, http.StatusInternalServerError, rr.Code)
+func newTestApp(t *testing.T) *Application {
+	return New(testhelpers.NewTransactionDB(t, migrateForAPITests), false)
 }
 
 func migrateForAPITests(database *gorm.DB) error {

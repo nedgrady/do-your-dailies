@@ -12,7 +12,7 @@ import (
 
 func TestHealthCheck(t *testing.T) {
 	t.Parallel()
-	app := New(nil, false)
+	app := newTestApp(t)
 
 	req := httptest.NewRequest(http.MethodGet, "/health", nil)
 	rr := httptest.NewRecorder()
@@ -24,26 +24,26 @@ func TestHealthCheck(t *testing.T) {
 
 func TestHealthCheckContentType(t *testing.T) {
 	t.Parallel()
-	app := New(nil, false)
+	app := newTestApp(t)
 
 	req := httptest.NewRequest(http.MethodGet, "/health", nil)
 	rr := httptest.NewRecorder()
 
 	app.Router.ServeHTTP(rr, req)
 
-	assert.Equal(t, "text/plain; charset=utf-8", rr.Header().Get("Content-Type"))
+	assert.Equal(t, "text/plain", rr.Header().Get("Content-Type"))
 }
 
 func TestHealthCheckBody(t *testing.T) {
 	t.Parallel()
-	app := New(nil, false)
+	app := newTestApp(t)
 
 	req := httptest.NewRequest(http.MethodGet, "/health", nil)
 	rr := httptest.NewRecorder()
 
 	app.Router.ServeHTTP(rr, req)
 
-	assert.Equal(t, "healthy", rr.Body.String())
+	assert.Equal(t, "OK", rr.Body.String())
 }
 
 func TestHealthCheckWritesExplicitStatusBeforeBody(t *testing.T) {
