@@ -1,3 +1,4 @@
+import '@fontsource-variable/inter'
 import type { PaletteMode } from '@mui/material'
 import { CssBaseline, ThemeProvider, createTheme } from '@mui/material'
 import type { ReactNode } from 'react'
@@ -49,6 +50,41 @@ function readStoredPreference(): ColorModePreference {
   return 'system'
 }
 
+function crispThemeOptions(mode: PaletteMode) {
+  const isDark = mode === 'dark'
+
+  return {
+    palette: {
+      mode,
+      primary: {
+        main: isDark ? '#8B95F0' : '#4F5BD5',
+        contrastText: '#FFFFFF',
+      },
+      background: isDark
+        ? { default: '#0E0F12', paper: '#16181D' }
+        : { default: '#F6F7F9', paper: '#FFFFFF' },
+    },
+    shape: { borderRadius: 6 },
+    typography: {
+      fontFamily: "'Inter Variable', system-ui, sans-serif",
+      fontWeightMedium: 500,
+      h4: { fontWeight: 600, letterSpacing: '-0.02em' },
+      button: { textTransform: 'none' as const, fontWeight: 500 },
+    },
+    components: {
+      MuiPaper: {
+        styleOverrides: {
+          root: {
+            boxShadow: 'none',
+            backgroundImage: 'none',
+            border: `1px solid ${isDark ? '#262A33' : '#E3E6EB'}`,
+          },
+        },
+      },
+    },
+  }
+}
+
 export function AppThemeProvider({ children }: { children: ReactNode }) {
   const [preference, setPreference] = useState<ColorModePreference>(() =>
     readStoredPreference(),
@@ -98,19 +134,7 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
 
   const mode = preference === 'system' ? systemMode : preference
 
-  const theme = useMemo(
-    () =>
-      createTheme({
-        palette: {
-          mode,
-        },
-        typography: {
-          fontFamily:
-            "'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
-        },
-      }),
-    [mode],
-  )
+  const theme = useMemo(() => createTheme(crispThemeOptions(mode)), [mode])
 
   const contextValue = useMemo<ColorModeContextValue>(
     () => ({

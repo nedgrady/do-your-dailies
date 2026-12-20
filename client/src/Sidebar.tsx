@@ -12,10 +12,10 @@ import {
   ListItemText,
   Toolbar,
   Tooltip,
-  Typography,
 } from '@mui/material'
 import { Link } from '@tanstack/react-router'
 import { ColorModeContext } from './integrations/mui/theme-provider'
+import Wordmark from './Wordmark'
 
 export const drawerWidth = 220
 
@@ -34,14 +34,7 @@ export default function Sidebar() {
       }}
     >
       <Toolbar>
-        <Typography
-          component={Link}
-          to="/today"
-          variant="h6"
-          sx={{ color: 'inherit', textDecoration: 'none' }}
-        >
-          Do Your Dailies
-        </Typography>
+        <Wordmark />
       </Toolbar>
       <List>
         <ListItemButton

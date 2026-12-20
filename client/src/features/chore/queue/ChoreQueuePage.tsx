@@ -17,6 +17,7 @@ import ChoreQueueColumn from './ChoreQueueColumn'
 import ChoreTodoListItem from './ChoreTodoListItem'
 import CompleteChoreFlow from './CompleteChoreFlow'
 import CompletionListItem from './CompletionListItem'
+import QueueGreeting from './QueueGreeting'
 import UndoCompletionFlow from './UndoCompletionFlow'
 
 function ChoreQueueContent() {
@@ -78,12 +79,17 @@ function ChoreQueueContent() {
 
   return (
     <Box>
+      <QueueGreeting
+        toDo={toDoChores.length}
+        done={completedEntries.length}
+        now={now}
+      />
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 6 }}>
           <ChoreQueueColumn
             title="To do"
             count={toDoChores.length}
-            emptyMessage="Nothing to do right now"
+            emptyMessage="Nothing to do"
             footer={
               <Button
                 variant="text"
@@ -91,7 +97,7 @@ function ChoreQueueContent() {
                 startIcon={<TaskAltIcon />}
                 onClick={() => picking.open()}
               >
-                Mark something else done
+                Log something else
               </Button>
             }
           >
@@ -112,7 +118,7 @@ function ChoreQueueContent() {
           <ChoreQueueColumn
             title="Done"
             count={completedEntries.length}
-            emptyMessage="Nothing done yet today"
+            emptyMessage="Nothing done yet"
           >
             <List aria-label="Done chores" disablePadding>
               {completedEntries.map(({ completion, chore, names }) => (
